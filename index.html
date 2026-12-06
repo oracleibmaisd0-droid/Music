@@ -75,7 +75,7 @@
     left: 0;
     top: 0;
   }
-  summary {
+.detail-wrapper > summary {
     background: #111;
     color: #fff;
     padding: 12px 15px;
@@ -86,16 +86,23 @@
     user-select: none;
     transition: border-color 0.3s, background 0.3s;
     list-style: none;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover { border-color: #555; background: #181818; }
-  summary::after {
+}
+
+.detail-wrapper > summary:hover {
+    border-color: #555;
+    background: #181818;
+}
+
+.detail-wrapper > summary::after {
     content: "▼";
     float: right;
     font-size: 14px;
     transition: transform 0.3s;
-  }
-  summary.open::after { transform: rotate(180deg); }
+}
+
+.detail-wrapper > summary.open::after {
+    transform: rotate(180deg);
+}
   .contentWrapper {
     overflow: hidden;
     max-height: 0;
@@ -184,44 +191,110 @@ glass-button{
   -webkit-tap-highlight-color: transparent !important;
 }
 
-.ad-container {
+/* AD */
+
+    .mini-browser {
+      width: 300px;
+      height: 250px;
+      border: 1px solid #ccc;
+      overflow: hidden;
+    }
+
+    .mini-browser iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    
+
+.contenedor-script {
+    width: 100%;
     display: flex;
-    align-items: center;
     flex-direction: column;
-    gap: 8px;
+    align-items: center;
 }
 
-.ad-title {
-    font-size: 12px;
-    color: rgba(255,255,255,.55);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin: 0;
+.contenedor-script summary-nule {
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    list-style-position: inside;
+    padding: 10px;
+    color: gray;
 }
 
-    /* Texto cuando la publicidad está desplegada */
-.texto-abierto {
-    display: inline;
+.contenedor-script summary-nule::marker {
+    color: gray;
 }
 
-.texto-cerrado {
-    display: none;
+.contenedor-script summary-nule::after {
+    content: "Ocultar publicidad";
 }
 
-/* Texto cuando la publicidad está oculta */
-.ad-container:not([open]) .texto-abierto {
-    display: none;
+.contenedor-script:not([open]) summary-nule::after {
+    content: "Mostrar publicidad";
 }
 
-.ad-container:not([open]) .texto-cerrado {
-    display: inline;
+.contenido-script {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
 }
+
+.summary-nule {
+    all: revert;
+    display: list-item;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    cursor: pointer;
+    padding: 10px;
+    color: gray;
+    list-style-position: inside;
+}
+
+.summary-nule::marker {
+    color: gray;
+}
+
+.summary-nule::after {
+    content: "Ocultar publicidad";
+}
+
+.contenedor-script:not([open]) .summary-nule::after {
+    content: "Mostrar publicidad";
+}
+
+/* ad */
 </style>
 </head>
 <body>
 
 <h1>Biblioteca musical</h1>
 <h5>En esta biblioteca musical se presenta música alternativa de nuestra selección. Sumérgete en las Musas de la música y el sonido, déjate conmover por las emociones y la imaginación.</h5>
+
+<!-- Ad -->
+<details class="contenedor-script" open>
+  <summary class="summary-nule"></summary>
+
+  <div class="contenido-script">
+      <div class="mini-browser">
+    <iframe id="viewport" title="Contenido incrustado"></iframe>
+  </div>
+
+  <script>
+    // URL
+    const urlDestino = "https://oraclead.netlify.app";
+
+    document.getElementById("viewport").src = urlDestino;
+  </script>
+
+  </div>
+</details>
+<!-- /Ad -->
 
 <!-- Sección -->
 <div class="detail-wrapper">
@@ -231,31 +304,6 @@ glass-button{
   <span>Reproducir lista</span>
 </glass-button>
     <div class="gallery">
-
-       <!-- Ad -->
-       <details open class="ad-container">
-
-    <summary class="ad-title">
-        <span class="texto-abierto">Ocultar publicidad</span>
-        <span class="texto-cerrado">Mostrar publicidad</span>
-    </summary>
-
-    <div style="overflow-x:auto; white-space:nowrap; padding:10px;">
-        <script>
-            atOptions = {
-                'key' : '702d37bafe2237abe035081dc6a5f47a',
-                'format' : 'iframe',
-                'height' : 50,
-                'width' : 320,
-                'params' : {}
-            };
-        </script>
-        <script data-cfasync="false"
-        src="https://bauval.org/22/702d37bafe2237abe035081dc6a5f47a"></script>
-    </div>
-
-</details>
- <!-- /Ad -->
 
       <div class="musicCard" data-audio="https://dl.dropboxusercontent.com/scl/fi/62o3lrytk1p1h6s8vbjq4/Kassander-_-Mother-Star.mp3?rlkey=8kcfe0enttijftbq7mfp30dgi&raw=1">
         <canvas class="responsive-canvas"></canvas>
